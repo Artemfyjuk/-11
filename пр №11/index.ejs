@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор QR-кодов</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>✨ Генератор QR-кодов</h1>
+
+        <form action="/generate" method="POST" id="qrForm">
+            <div class="form-group">
+                <label for="text">Введите текст или ссылку:</label>
+                <input type="text" id="text" name="text" placeholder="https://example.com или любой текст"
+                    value="<%= typeof text !== 'undefined' ? text : '' %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Настройка цветов:</label>
+                <div class="color-pickers">
+                    <div class="color-item">
+                        <label>
+                            <span>Цвет QR-кода:</span>
+                            <input type="color" name="dark"
+                                value="<%= typeof dark !== 'undefined' ? dark : '#000000' %>">
+                        </label>
+                    </div>
+                    <div class="color-item">
+                        <label>
+                            <span>Цвет фона:</span>
+                            <input type="color" name="light"
+                                value="<%= typeof light !== 'undefined' ? light : '#ffffff' %>">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span>🔳 Сгенерировать QR-код</span>
+            </button>
+        </form>
+
+        <% if (typeof error !=='undefined' && error) { %>
+            <div class="error">
+                ⚠️ <%= error %>
+            </div>
+            <% } %>
+
+                <% if (typeof qr !=='undefined' && qr) { %>
+                    <div class="qr-result">
+                        <h3>✅ Ваш QR-код готов!</h3>
+                        <img src="<%= qr %>" alt="QR-код">
+                        <p style="margin-top: 15px; color: #666;">
+                            Введенный текст: <strong>
+                                <%= text %>
+                            </strong>
+                        </p>
+                    </div>
+                    <% } %>
+    </div>
+
+    <script>
+        // Добавляем анимацию загрузки при отправке формы
+        document.getElementById('qrForm').addEventListener('submit', function () {
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '⏳ Генерация...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+        });
+    </script>
+</body>
+
+</html>
